@@ -1,0 +1,349 @@
+   <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mboa Voyage | Comparateur Interurbain Cameroun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0B0F19; --bg-card: #161F30; --green-neon: #00FF87;
+            --red-neon: #FF3366; --gold-neon: #FFD700; --text-main: #F3F4F6; --text-muted: #9CA3AF;
+            --gradient-camer: linear-gradient(135deg, #00FF87 0%, #FF3366 50%, #FFD700 100%);
+            --gradient-red: linear-gradient(135deg, #FF2E5B 0%, #B3002D 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); padding-bottom: 40px; }
+        header { background: linear-gradient(to bottom, rgba(11, 15, 25, 0.9), transparent); padding: 25px 20px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .logo { font-size: 32px; font-weight: 800; letter-spacing: -1px; background: var(--gradient-red); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .tagline { font-size: 13px; color: var(--text-muted); margin-top: 6px; font-weight: 600; letter-spacing: 1px; }
+        .search-container { max-width: 600px; margin: 30px auto; padding: 0 20px; }
+        .search-box { background: var(--bg-card); border: 2px solid rgba(255, 255, 255, 0.05); border-radius: 24px; padding: 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .search-title { font-size: 19px; font-weight: 600; margin-bottom: 25px; text-align: center; color: var(--text-main); }
+        .search-title span { color: var(--green-neon); }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 8px; font-weight: 800; letter-spacing: 1px; }
+        select { width: 100%; background: #202B42; border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px; border-radius: 12px; color: white; font-size: 15px; font-weight: 600; outline: none; }
+        optgroup { background: #161F30; color: var(--gold-neon); font-style: normal; font-weight: 800; }
+        option { background: #202B42; color: white; font-weight: 400; }
+        .btn-search { width: 100%; background: var(--gradient-camer); border: none; padding: 16px; border-radius: 14px; color: white; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        .btn-search:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 255, 135, 0.3); }
+        input[type="date"] { width: 100%; background: #202B42; border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px; border-radius: 12px; color: white; font-size: 15px; font-weight: 600; outline: none; font-family: 'Plus Jakarta Sans', sans-serif; }
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; cursor: pointer; }
+        .btn-search:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .results-container { max-width: 600px; margin: 0 auto; padding: 0 20px; }
+        .results-header { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; display: flex; justify-content: space-between; }
+        .agency-card { background: var(--bg-card); border-radius: 20px; padding: 20px; margin-bottom: 15px; border-left: 5px solid var(--green-neon); transition: 0.3s; }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .agency-name { font-size: 20px; font-weight: 800; }
+        .price-tag { font-size: 18px; font-weight: 800; color: var(--green-neon); background: rgba(0, 255, 135, 0.1); padding: 6px 12px; border-radius: 10px; }
+        .card-middle { display: flex; justify-content: space-between; margin-bottom: 15px; background: rgba(0, 0, 0, 0.15); padding: 12px; border-radius: 12px; }
+        .time-info h4 { font-size: 18px; font-weight: 600; }
+        .time-info p { font-size: 11px; color: var(--text-muted); }
+        .class-badge { background: rgba(255, 255, 255, 0.08); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; align-self: center; }
+        .card-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+        .status-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--green-neon); }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--green-neon); animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .btn-booking { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: white; padding: 8px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+        /* Loader animé */
+        .loader { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 0; color: var(--text-muted); font-size: 14px; }
+        .spinner { width: 40px; height: 40px; border: 3px solid rgba(0, 255, 135, 0.2); border-top-color: var(--green-neon); border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        /* Message vide ou erreur */
+        .msg-empty { text-align: center; padding: 30px 20px; color: var(--text-muted); font-size: 14px; background: var(--bg-card); border-radius: 20px; }
+        .msg-error { text-align: center; padding: 30px 20px; color: var(--red-neon); font-size: 14px; background: rgba(255, 51, 102, 0.08); border-radius: 20px; border: 1px solid rgba(255, 51, 102, 0.2); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">MBOA VOYAGE</div>
+        <div class="tagline">Simplifiez vos trajets interurbains</div>
+    </header>
+
+    <div class="search-container">
+        <div class="search-box">
+            <div class="search-title">Comparez les offres de transport <span>en temps réel.</span></div>
+            
+            <div class="form-group">
+                <label>VILLE DE DÉPART</label>
+                <select id="departure">
+                    <optgroup label="🔥 Destinations Fréquentes">
+                        <option value="douala" selected>Douala</option>
+                        <option value="yaounde">Yaoundé</option>
+                        <option value="bafoussam">Bafoussam</option>
+                    </optgroup>
+                    <optgroup label="📍 Littoral">
+                        <option value="edea">Édéa</option>
+                        <option value="nkongsamba">Nkongsamba</option>
+                        <option value="yabassi">Yabassi</option>
+                        <option value="manjo">Manjo</option>
+                    </optgroup>
+                    <optgroup label="📍 Centre">
+                        <option value="mbalmayo">Mbalmayo</option>
+                        <option value="obala">Obala</option>
+                        <option value="bafia">Bafia</option>
+                        <option value="eseha">Éséka</option>
+                        <option value="nanga-eboko">Nanga-Eboko</option>
+                    </optgroup>
+                    <optgroup label="📍 Ouest">
+                        <option value="dschang">Dschang</option>
+                        <option value="foumban">Foumban</option>
+                        <option value="bafang">Bafang</option>
+                        <option value="bangangte">Bangangté</option>
+                        <option value="mbouda">Mbouda</option>
+                        <option value="baham">Baham</option>
+                    </optgroup>
+                    <optgroup label="📍 Sud-Ouest">
+                        <option value="buea">Buea</option>
+                        <option value="limbe">Limbé</option>
+                        <option value="kumba">Kumba</option>
+                        <option value="mamfe">Mamfé</option>
+                    </optgroup>
+                    <optgroup label="📍 Nord-Ouest">
+                        <option value="bamenda">Bamenda</option>
+                        <option value="kumbo">Kumbo</option>
+                        <option value="wum">Wum</option>
+                    </optgroup>
+                    <optgroup label="📍 Sud">
+                        <option value="ebolowa">Ebolowa</option>
+                        <option value="kribi">Kribi</option>
+                        <option value="sangmelima">Sangmélima</option>
+                        <option value="ambam">Ambam</option>
+                    </optgroup>
+                    <optgroup label="📍 Adamaoua">
+                        <option value="ngaoundere">Ngaoundéré</option>
+                        <option value="tibati">Tibati</option>
+                        <option value="meiganga">Meiganga</option>
+                    </optgroup>
+                    <optgroup label="📍 Nord">
+                        <option value="garoua">Garoua</option>
+                        <option value="guider">Guider</option>
+                        <option value="figuil">Figuil</option>
+                    </optgroup>
+                    <optgroup label="📍 Extrême-Nord">
+                        <option value="maroua">Maroua</option>
+                        <option value="yagoua">Yagoua</option>
+                        <option value="kousseri">Kousseri</option>
+                        <option value="mokolo">Mokolo</option>
+                    </optgroup>
+                    <optgroup label="📍 Est">
+                        <option value="bertoua">Bertoua</option>
+                        <option value="batouri">Batouri</option>
+                        <option value="abong-mbang">Abong-Mbang</option>
+                        <option value="yokadouma">Yokadouma</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>VILLE D'ARRIVÉE</label>
+                <select id="arrival">
+                    <optgroup label="🔥 Destinations Fréquentes">
+                        <option value="yaounde" selected>Yaoundé</option>
+                        <option value="douala">Douala</option>
+                        <option value="bafoussam">Bafoussam</option>
+                    </optgroup>
+                    <optgroup label="📍 Littoral">
+                        <option value="edea">Édéa</option>
+                        <option value="nkongsamba">Nkongsamba</option>
+                        <option value="yabassi">Yabassi</option>
+                        <option value="manjo">Manjo</option>
+                    </optgroup>
+                    <optgroup label="📍 Centre">
+                        <option value="mbalmayo">Mbalmayo</option>
+                        <option value="obala">Obala</option>
+                        <option value="bafia">Bafia</option>
+                        <option value="eseha">Éséka</option>
+                        <option value="nanga-eboko">Nanga-Eboko</option>
+                    </optgroup>
+                    <optgroup label="📍 Ouest">
+                        <option value="dschang">Dschang</option>
+                        <option value="foumban">Foumban</option>
+                        <option value="bafang">Bafang</option>
+                        <option value="bangangte">Bangangté</option>
+                        <option value="mbouda">Mbouda</option>
+                        <option value="baham">Baham</option>
+                    </optgroup>
+                    <optgroup label="📍 Sud-Ouest">
+                        <option value="buea">Buea</option>
+                        <option value="limbe">Limbé</option>
+                        <option value="kumba">Kumba</option>
+                        <option value="mamfe">Mamfé</option>
+                    </optgroup>
+                    <optgroup label="📍 Nord-Ouest">
+                        <option value="bamenda">Bamenda</option>
+                        <option value="kumbo">Kumbo</option>
+                        <option value="wum">Wum</option>
+                    </optgroup>
+                    <optgroup label="📍 Sud">
+                        <option value="ebolowa">Ebolowa</option>
+                        <option value="kribi">Kribi</option>
+                        <option value="sangmelima">Sangmélima</option>
+                        <option value="ambam">Ambam</option>
+                    </optgroup>
+                    <optgroup label="📍 Adamaoua">
+                        <option value="ngaoundere">Ngaoundéré</option>
+                        <option value="tibati">Tibati</option>
+                        <option value="meiganga">Meiganga</option>
+                    </optgroup>
+                    <optgroup label="📍 Nord">
+                        <option value="garoua">Garoua</option>
+                        <option value="guider">Guider</option>
+                        <option value="figuil">Figuil</option>
+                    </optgroup>
+                    <optgroup label="📍 Extrême-Nord">
+                        <option value="maroua">Maroua</option>
+                        <option value="yagoua">Yagoua</option>
+                        <option value="kousseri">Kousseri</option>
+                        <option value="mokolo">Mokolo</option>
+                    </optgroup>
+                    <optgroup label="📍 Est">
+                        <option value="bertoua">Bertoua</option>
+                        <option value="batouri">Batouri</option>
+                        <option value="abong-mbang">Abong-Mbang</option>
+                        <option value="yokadouma">Yokadouma</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>DATE DE DÉPART</label>
+                <input type="date" id="date-depart">
+            </div>
+
+            <button class="btn-search" id="btn-search" onclick="searchBuses()">RECHERCHER LES HORAIRES</button>
+        </div>
+    </div>
+
+    <div class="results-container">
+        <div class="results-header">
+            <span id="route-title"></span>
+            <span id="count-title"></span>
+        </div>
+        <div id="results-list"></div>
+    </div>
+
+    <script>
+        // Initialise la date min à aujourd'hui et la date par défaut à aujourd'hui
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('date-depart');
+            dateInput.min = today;
+            dateInput.value = today;
+        });
+
+        // Capitalise proprement "nanga-eboko" → "Nanga-Eboko"
+        function cleanText(str) {
+            return str.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('-');
+        }
+
+        // Échappe les caractères HTML pour éviter les injections XSS
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.appendChild(document.createTextNode(str));
+            return div.innerHTML;
+        }
+
+        async function searchBuses() {
+            const dep  = document.getElementById('departure').value;
+            const arr  = document.getElementById('arrival').value;
+            const date = document.getElementById('date-depart').value;
+            const btn  = document.getElementById('btn-search');
+            const list = document.getElementById('results-list');
+
+            // Validation côté client
+            if (dep === arr) {
+                alert("⚠️ La ville de départ et d'arrivée doivent être différentes.");
+                return;
+            }
+            if (!date) {
+                alert("⚠️ Veuillez choisir une date de départ.");
+                return;
+            }
+
+            // Formater la date pour l'affichage : "2026-05-31" → "31/05/2026"
+            const [y, m, d] = date.split('-');
+            const dateAffichage = `${d}/${m}/${y}`;
+
+            // Désactiver le bouton pendant la recherche
+            btn.disabled = true;
+            btn.textContent = "Recherche en cours...";
+
+            document.getElementById('route-title').innerText = `${cleanText(dep)} → ${cleanText(arr)} · ${dateAffichage}`;
+            document.getElementById('count-title').innerText = '';
+
+            // Afficher le loader animé
+            list.innerHTML = `
+                <div class="loader">
+                    <div class="spinner"></div>
+                    <span>Interrogation des agences en direct...</span>
+                </div>
+            `;
+
+            try {
+                const reponse = await fetch(`/.netlify/functions/scraper?depart=${encodeURIComponent(dep)}&arrivee=${encodeURIComponent(arr)}&date=${encodeURIComponent(date)}`);
+
+                // Vérifier que la réponse HTTP est OK
+                if (!reponse.ok) {
+                    throw new Error(`Erreur serveur : ${reponse.status}`);
+                }
+
+                const agences = await reponse.json();
+
+                list.innerHTML = "";
+
+                if (!Array.isArray(agences) || agences.length === 0) {
+                    list.innerHTML = `<div class="msg-empty">😕 Aucun trajet trouvé pour cet axe aujourd'hui.<br>Essayez une autre combinaison de villes.</div>`;
+                    document.getElementById('count-title').innerText = '0 résultat';
+                } else {
+                    document.getElementById('count-title').innerText = `${agences.length} option(s) disponible(s)`;
+
+                    agences.forEach(agence => {
+                        // Sécurisation des données reçues du backend avant affichage
+                        const nom    = escapeHtml(agence.nom    || 'Agence inconnue');
+                        const heure  = escapeHtml(agence.heure  || '--:--');
+                        const prix   = escapeHtml(agence.prix   || 'N/A');
+                        const classe = escapeHtml(agence.classe || 'Standard');
+                        const source = escapeHtml(agence.source || '');
+
+                        list.innerHTML += `
+                            <div class="agency-card">
+                                <div class="card-top">
+                                    <div class="agency-name">${nom}</div>
+                                    <div class="price-tag">${prix}</div>
+                                </div>
+                                <div class="card-middle">
+                                    <div class="time-info">
+                                        <h4>${heure}</h4>
+                                        <p>Heure de départ indicative</p>
+                                    </div>
+                                    <div class="class-badge">${classe}</div>
+                                </div>
+                                <div class="card-bottom">
+                                    <div class="status-badge">
+                                        <div class="status-dot"></div> ${source}
+                                    </div>
+                                    <button class="btn-booking">Sélectionner</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+            } catch (error) {
+                console.error("Erreur fetch:", error);
+                list.innerHTML = `<div class="msg-error">⚠️ Impossible de contacter le service Mboa Voyage.<br>Vérifiez votre connexion et réessayez.</div>`;
+                document.getElementById('count-title').innerText = '';
+            } finally {
+                // Réactiver le bouton dans tous les cas
+                btn.disabled = false;
+                btn.textContent = "RECHERCHER LES HORAIRES";
+            }
+        }
+    </script>
+</body>
+</html> 

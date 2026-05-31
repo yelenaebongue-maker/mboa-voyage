@@ -1,0 +1,9 @@
+{
+  "name": "mboa-voyage",
+  "version": "1.0.0",
+  "dependencies": {
+    "playwright-core": "^1.40.0",
+    "@sparticuz/chromium": "^119.0.0",
+    "axios": "^1.6.0"
+  }
+} 
